@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --maritime-dark: #0f172a;
+  --maritime-blue: #0369a1;
+  --maritime-light: #f0f9ff;
+}
+
+* {
+  @apply transition-colors duration-200;
+}
+
+html {
+  @apply scroll-smooth;
+}
+
+body {
+  @apply bg-white dark:bg-maritime-dark text-gray-900 dark:text-gray-100;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-200 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full hover:bg-gray-500;
+}
+
+/* Button Reset */
+button {
+  @apply outline-none focus:outline-none;
+}
+
+/* Link Styling */
+a {
+  @apply text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300;
+}
+
+/* Input Styling */
+input, textarea, select {
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    @apply transform translate-y-0;
+  }
+  50% {
+    @apply transform translate-y-[-20px];
+  }
+}
+
+.animate-float {
+  @apply animate-pulse;
+}
+
+/* Maritime Theme */
+.maritime-gradient {
+  @apply bg-gradient-to-br from-maritime-dark via-blue-900 to-maritime-dark;
+}
+
+.maritime-card {
+  @apply bg-blue-950/50 backdrop-blur border border-blue-500/20 rounded-lg p-6 hover:border-blue-500/40 transition;
+}
+
+.maritime-button {
+  @apply px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg text-white font-semibold hover:from-blue-600 hover:to-blue-700 transition;
+}
+
+.maritime-input {
+  @apply w-full px-4 py-2 bg-blue-900/20 border border-blue-500/30 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/60;
+}
+

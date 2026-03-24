@@ -1,0 +1,62 @@
+# Render render.yaml configuration for backend deployment
+
+services:
+  - type: web
+    name: maritime-backend
+    runtime: python
+    plan: standard
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+    startCommand: "daphne -b 0.0.0.0 -p 10000 maritime_project.asgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: ALLOWED_HOSTS
+        value: maritime-backend.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://your-frontend-domain.com
+  
+  - type: background_worker
+    name: maritime-celery-worker
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "celery -A maritime_project worker -l info"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+
+  - type: background_worker
+    name: maritime-celery-beat
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "celery -A maritime_project beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+
+databases:
+  - name: maritime-db
+    plan: standard
+    postgresSQLVersion: "15"
+    envVarPrefix: DATABASE
+
+  - name: maritime-redis
+    plan: starter
+    redisVersion: "7"
+    envVarPrefix: REDIS
+
